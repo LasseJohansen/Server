@@ -86,8 +86,6 @@ biler_bilbasen <- biler_bilbasen |>
 
 write.csv2(biler_bilbasen, "bilbasen.csv", row.names = FALSE)
 
-View(biler_bilbasen)
-
 saveRDS(biler_bilbasen, "Bilbasen-Biler.rds")
 
 forhandlere_bilbasen <- biler_bilbasen |>
@@ -99,7 +97,6 @@ forhandlere_bilbasen <- biler_bilbasen |>
   ) |>
   arrange(desc(`antal-biler-til-salg`))
 
-View(forhandlere_bilbasen)
 
 # -------------------
 # Gem scrapet i MySQL
