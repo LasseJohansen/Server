@@ -1,4 +1,5 @@
 library(chromote)
+Sys.setenv(CHROMOTE_CHROME = "/usr/bin/google-chrome")
 library(rvest)
 library(dplyr)
 library(stringr)
