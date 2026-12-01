@@ -115,7 +115,7 @@ if (nrow(biler) == 0) {
 
 con <- dbConnect(
   RMariaDB::MariaDB(),
-  host = "51.20.88.33",
+  host = "127.0.0.1",
   port = 3306,
   username = "remote",
   password = "root123@",
