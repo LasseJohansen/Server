@@ -1,16 +1,14 @@
 library(chromote)
-Sys.setenv(CHROMOTE_CHROME = "/usr/bin/google-chrome")
 library(rvest)
 library(dplyr)
 library(stringr)
 library(DBI)
 library(RMariaDB)
 
-hent_tekst <- function(x, selector) {
-  x |> html_element(selector) |> html_text2()
-}
-
-bilbasen_base <- "https://www.bilbasen.dk/brugt/bil/bmw/i4?fuel=3&includeengroscvr=true&includeleasing=false&make=bmw&model-bmw=i5&model-bmw=i7&model-bmw=i3&model-bmw=i8"
+soegninger <- c(
+  i4 = "https://www.bilbasen.dk/brugt/bil?free=i4&includeengroscvr=true&includeleasing=false",
+  i5 = "https://www.bilbasen.dk/brugt/bil?free=i5&includeengroscvr=true&includeleasing=false"
+)
 
 antalsiderbb <- 1
 bilbasen_browser <- ChromoteSession$new()
@@ -18,85 +16,85 @@ biler_bilbasen <- data.frame()
 
 scrapedato <- Sys.time()
 
-for (side in 1:antalsiderbb) {
-  bilbasen_browser$go_to(paste0(bilbasen_base, "&page=", side))
-  Sys.sleep(4)
+for (navn in names(soegninger)) {
+  bilbasen_base <- soegninger[[navn]]
   
-  html <- bilbasen_browser$Runtime$evaluate(
-    "document.documentElement.outerHTML",
-    returnByValue = TRUE
-  )$result$value
-  
-  billiste <- read_html(html) |>
-    html_elements(xpath = '//div[div[@data-e2e="search-result-make-model"]]')
-  
-  for (bil in billiste) {
-    model_felt <- bil |>
-      html_element('[data-e2e="search-result-make-model"]')
-    
-    overskrift <- hent_tekst(
-      model_felt,
-      '[data-e2e="listing-make-model"]'
+  for (side in seq_len(antalsiderbb)) {
+    bilbasen_browser$go_to(
+      paste0(bilbasen_base, "&page=", side)
     )
+    Sys.sleep(4)
     
-    egenskaber <- bil |>
-      html_elements('[class*="Listing_properties__"] > div') |>
-      html_text2()
+    html <- bilbasen_browser$Runtime$evaluate(
+      "document.documentElement.outerHTML",
+      returnByValue = TRUE
+    )$result$value
     
-    lokation <- hent_tekst(bil, '[class*="Listing_location__"]') |>
-      str_split_fixed(",", 2)
+    billiste <- read_html(html) |>
+      html_elements(xpath = '//div[div[@data-e2e="search-result-make-model"]]')
     
-    link <- bil |>
-      html_element('a[href*="/brugt/bil/"]') |>
-      html_attr("href")
-    
-    forhandler <-  bil |>
-      html_element('img[class*="Listing_dealerLogoCard__"]') |>
-      html_attr("src") |>
-      str_extract("(?<=info/).*?(?=\\.jpeg)")
-    
-    bil_data <- data.frame(
-      maerke = toupper(word(overskrift, 1)),
-      model = toupper(str_squish(overskrift)),
-      pris = hent_tekst(bil, '[data-e2e="search-result-price"]'),
-      registrering = egenskaber[1],
-      kilometer = egenskaber[2],
-      by = str_trim(lokation[1, 1]),
-      region = str_trim(lokation[1, 2]),
-      forhandler = bil |>
+    for (bil in billiste) {
+      model_felt <- bil |>
+        html_element('[data-e2e="search-result-make-model"]')
+      
+      overskrift <- hent_tekst(
+        model_felt,
+        '[data-e2e="listing-make-model"]'
+      )
+      
+      egenskaber <- bil |>
+        html_elements('[class*="Listing_properties__"] > div') |>
+        html_text2()
+      
+      lokation <- hent_tekst(bil, '[class*="Listing_location__"]') |>
+        str_split_fixed(",", 2)
+      
+      link <- bil |>
+        html_element('a[href*="/brugt/bil/"]') |>
+        html_attr("href")
+      
+      forhandler <- bil |>
         html_element('img[class*="Listing_dealerLogoCard__"]') |>
         html_attr("src") |>
-        str_extract("(?<=info/).*?(?=\\.jpeg)"),
-      link = link,
-      id = str_extract(link, "[0-9]+/?$") |> str_remove("/$")
-    )
+        str_extract("(?<=info/).*?(?=\\.jpeg)")
+      
+      bil_data <- data.frame(
+        soegning = navn,
+        maerke = toupper(word(overskrift, 1)),
+        model = toupper(str_squish(overskrift)),
+        pris = hent_tekst(bil, '[data-e2e="search-result-price"]'),
+        registrering = egenskaber[1],
+        kilometer = egenskaber[2],
+        by = str_trim(lokation[1, 1]),
+        region = str_trim(lokation[1, 2]),
+        forhandler = forhandler,
+        link = link,
+        id = str_extract(link, "[0-9]+/?$") |>
+          str_remove("/$")
+      )
+      
+      biler_bilbasen <- bind_rows(biler_bilbasen, bil_data)
+    }
     
-    biler_bilbasen <- bind_rows(biler_bilbasen, bil_data)
+    message(
+      "Søgning ", navn, ", side ", side, ": ",
+      length(billiste), " opslag fundet."
+    )
   }
 }
 
 bilbasen_browser$close()
 
 if (nrow(biler_bilbasen) == 0) {
-  stop("Scrapingen fandt ingen biler.")
+  stop("Søgningerne fandt ingen biler.")
 }
 
+# Vis antal fund fra hver søgning i terminalen/loggen.
+print(biler_bilbasen |> count(soegning, name = "antal_fund"))
+
+# Undgå at gemme samme bil to gange i samme kørsel.
 biler_bilbasen <- biler_bilbasen |>
   distinct(id, .keep_all = TRUE)
-
-write.csv2(biler_bilbasen, "bilbasen.csv", row.names = FALSE)
-
-saveRDS(biler_bilbasen, "Bilbasen-Biler.rds")
-
-forhandlere_bilbasen <- biler_bilbasen |>
-  filter(!is.na(forhandler)) |>
-  count(forhandler, region, name = "antal-biler-til-salg") |>
-  rename(
-    `Forhandler-id` = forhandler,
-    Region = region
-  ) |>
-  arrange(desc(`antal-biler-til-salg`))
-
 
 # -------------------
 # Gem scrapet i MySQL
