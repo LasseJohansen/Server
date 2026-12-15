@@ -29,8 +29,9 @@ hent_tekst <- function(x, selector) {
 soegninger <- c(
   i4 = "https://www.bilbasen.dk/brugt/bil/bmw/i4?includeengroscvr=true&includeleasing=false",
   i5 = "https://www.bilbasen.dk/brugt/bil/bmw/i5?includeengroscvr=true&includeleasing=false"
-  
 )
+
+print("test1")
 
 antalsiderbb <- 1
 
