@@ -31,7 +31,7 @@ soegninger <- c(
   i5 = "https://www.bilbasen.dk/brugt/bil/bmw/i5?includeengroscvr=true&includeleasing=false"
 )
 
-print("test2")
+print("test")
 
 antalsiderbb <- 1
 
