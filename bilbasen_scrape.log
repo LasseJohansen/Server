@@ -1,0 +1,264 @@
+[2026-12-01 12:40:19] START: Bilbasen-scrape begyndt.
+[2026-12-01 12:40:26] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-01 12:40:33] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-01 12:40:33] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-01 12:40:33] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-01 13:03:03] START: Bilbasen-scrape begyndt.
+[2026-12-01 13:03:10] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-01 13:03:17] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-01 13:03:17] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-01 13:03:17] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-02 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-02 13:03:11] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-02 13:03:17] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-02 13:03:18] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-02 13:03:18] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-03 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-03 13:03:12] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-03 13:03:18] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-03 13:03:19] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-03 13:03:19] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-04 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-04 13:03:12] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-04 13:03:19] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-04 13:03:19] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-04 13:03:19] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-05 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-05 13:03:11] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-05 13:03:18] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-05 13:03:18] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-05 13:03:19] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-06 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-06 13:03:14] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-06 13:03:21] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-06 13:03:21] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-06 13:03:26] FEJL:  The table 'bilobservation' is full [1114]
+FEJL: The table 'bilobservation' is full [1114]
+Error: The table 'bilobservation' is full [1114]
+Execution halted
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-07 13:03:03] START: Bilbasen-scrape begyndt.
+[2026-12-07 13:03:16] FEJL:  no applicable method for 'read_xml' applied to an object of class "NULL"
+FEJL: no applicable method for 'read_xml' applied to an object of class "NULL"
+Error in UseMethod("read_xml") : 
+  no applicable method for 'read_xml' applied to an object of class "NULL"
+Calls: tryCatch -> tryCatchList -> tryCatchOne -> <Anonymous>
+Execution halted
+[2026-12-08 10:16:16] START: Bilbasen-scrape begyndt.
+[2026-12-08 10:16:26] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-08 10:16:33] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-08 10:16:34] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-08 11:36:24] START: Bilbasen-scrape begyndt.
+[2026-12-08 11:36:26] FEJL:  Cannot find an available port. Please try again.
+[1mCaused by error in `startup()`:[22m
+[33m![39m Failed to start chrome. Chrome does not appear to be runnable on your system. Try `chromote_info()` to check and verify your settings. 
+Log file: /tmp/RtmpAlLFTO/chrome-b8e0a77a4cf2a-stderr.log
+Error:
+[1208/113626.016040:ERROR:chrome/app/chrome_main.cc:210] Failed to create a unique user data directory for headless.
+[2026-12-08 11:53:20] START: Bilbasen-scrape begyndt.
+[2026-12-08 11:53:27] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-08 11:53:35] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-08 11:53:35] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-08 11:53:35] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-08 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-08 13:03:11] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-08 13:03:18] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-08 13:03:19] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-08 13:03:19] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-09 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-09 13:03:14] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-09 13:03:20] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-09 13:03:21] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-09 13:03:21] FEJL:  The table 'bil' is full [1114]
+FEJL: The table 'bil' is full [1114]
+Error: The table 'bil' is full [1114]
+Execution halted
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-10 13:03:04] START: Bilbasen-scrape begyndt.
+[2026-12-10 13:03:06] FEJL:  Cannot find an available port. Please try again.
+Caused by error in `startup()`:
+! Failed to start chrome. Chrome does not appear to be runnable on your system. Try `chromote_info()` to check and verify your settings. 
+Log file: /tmp/Rtmp99evya/chrome-be4c541847c02-stderr.log
+Error:
+[1210/130306.586927:ERROR:chrome/app/chrome_main.cc:210] Failed to create a unique user data directory for headless.
+FEJL: Cannot find an available port. Please try again.
+Caused by error in `startup()`:
+! Failed to start chrome. Chrome does not appear to be runnable on your system. Try `chromote_info()` to check and verify your settings. 
+Log file: /tmp/Rtmp99evya/chrome-be4c541847c02-stderr.log
+Error:
+[1210/130306.586927:ERROR:chrome/app/chrome_main.cc:210] Failed to create a unique user data directory for headless.
+Error in with_random_port(launch_ch
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-12 13:03:03] START: Bilbasen-scrape begyndt.
+[2026-12-12 13:03:11] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-12 13:03:18] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-12 13:03:19] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-12 13:03:19] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-13 13:03:03] START: Bilbasen-scrape begyndt.
+[2026-12-13 13:03:10] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-13 13:03:17] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-13 13:03:17] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-13 13:03:17] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[2026-12-14 13:03:03] START: Bilbasen-scrape begyndt.
+[2026-12-14 13:03:10] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-14 13:03:16] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-14 13:03:17] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-14 13:03:17] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+SUCCES: 60 bilobservationer gemt i bilbasen_ola.
+[2026-12-14 15:07:45] START: Bilbasen-scrape begyndt.
+[2026-12-14 15:07:51] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-14 15:07:58] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-14 15:07:59] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-14 15:07:59] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
+[2026-12-15 08:44:11] START: Bilbasen-scrape begyndt.
+[2026-12-15 08:44:18] Søgning  i4 :  30  opslag fundet på  1  side(r).
+[2026-12-15 08:44:25] Søgning  i5 :  30  opslag fundet på  1  side(r).
+[2026-12-15 08:44:26] MySQL-forbindelse OK.  60  unikke biler skal gemmes.
+[2026-12-15 08:44:26] SUCCES:  60  bilobservationer gemt i bilbasen_ola.
