@@ -1,3 +1,4 @@
+# Indlæs nødvendige pakker
 library(chromote)
 library(rvest)
 library(dplyr)
@@ -5,10 +6,12 @@ library(stringr)
 library(DBI)
 library(RMariaDB)
 
+# Placering af Chrome på Ubuntu
 Sys.setenv(CHROMOTE_CHROME = "/usr/bin/google-chrome")
 
 logfil <- "bilbasen_scrape.log"
 
+# Skriv tidspunkt og besked til logfilen
 skriv_log <- function(...) {
   tidspunkt <- format(Sys.time(), "%Y-%m-%d %H:%M:%S")
   tekst <- paste(..., collapse = "")
@@ -16,6 +19,7 @@ skriv_log <- function(...) {
       sep = "", file = logfil, append = TRUE)
 }
 
+# Hent tekst fra et HTML element, eller returnér NA
 hent_tekst <- function(x, selector) {
   element <- x |> html_element(selector)
   
@@ -26,11 +30,13 @@ hent_tekst <- function(x, selector) {
   html_text2(element)
 }
 
+# Definér søgningerne på Bilbasen
 soegninger <- c(
   i4 = "https://www.bilbasen.dk/brugt/bil/bmw/i4?includeengroscvr=true&includeleasing=false",
   i5 = "https://www.bilbasen.dk/brugt/bil/bmw/i5?includeengroscvr=true&includeleasing=false"
 )
 
+# Antal sider pr. søgning
 antalsiderbb <- 1
 
 koer_scrape <- function() {
@@ -38,6 +44,7 @@ koer_scrape <- function() {
   browser <- NULL
   con <- NULL
   
+  # Luk browser og databaseforbindelse, når funktionen afsluttes
   on.exit({
     if (!is.null(browser)) {
       try(browser$close(), silent = TRUE)
@@ -52,6 +59,7 @@ koer_scrape <- function() {
   browser <- ChromoteSession$new()
   biler_bilbasen <- data.frame()
   
+  # Gennemgå hver søgning og dens sider
   for (navn in names(soegninger)) {
     antal_fund <- 0L
     
@@ -59,11 +67,13 @@ koer_scrape <- function() {
       browser$go_to(paste0(soegninger[[navn]], "&page=", side))
       Sys.sleep(4)
       
+      # Hent HTML fra den indlæste side
       html <- browser$Runtime$evaluate(
         "document.documentElement.outerHTML",
         returnByValue = TRUE
       )$result$value
       
+      # Find bilannoncerne med XPath
       billiste <- read_html(html) |>
         html_elements(
           xpath = '//div[div[@data-e2e="search-result-make-model"]]'
@@ -71,6 +81,7 @@ koer_scrape <- function() {
       
       antal_fund <- antal_fund + length(billiste)
       
+      # Udtræk oplysninger fra hver annonce
       for (bil in billiste) {
         model_felt <- bil |>
           html_element('[data-e2e="search-result-make-model"]')
@@ -80,6 +91,7 @@ koer_scrape <- function() {
           '[data-e2e="listing-make-model"]'
         )
         
+        # Hent registrering og kilometerstand
         egenskaber <- bil |>
           html_elements('[class*="Listing_properties__"] > div') |>
           html_text2()
@@ -96,6 +108,7 @@ koer_scrape <- function() {
           NA_character_
         }
         
+        # Hent og opdel lokationen
         lokationstekst <- hent_tekst(
           bil,
           '[class*="Listing_location__"]'
@@ -107,15 +120,18 @@ koer_scrape <- function() {
           2
         )
         
+        # Hent annoncens link
         link <- bil |>
           html_element('a[href*="/brugt/bil/"]') |>
           html_attr("href")
         
+        # Udtræk forhandlerens identifikator fra logoets URL
         forhandler <- bil |>
           html_element('img[class*="Listing_dealerLogoCard__"]') |>
           html_attr("src") |>
           str_extract("(?<=info/).*?(?=\\.jpeg)")
         
+        # Saml annoncens oplysninger i en dataframe
         bil_data <- data.frame(
           soegning = navn,
           maerke = toupper(word(overskrift, 1)),
@@ -139,6 +155,7 @@ koer_scrape <- function() {
       }
     }
     
+    # Log antal fund og stop ved tom søgning
     skriv_log(
       "Søgning ", navn, ": ", antal_fund,
       " opslag fundet på ", antalsiderbb, " side(r)."
@@ -153,7 +170,7 @@ koer_scrape <- function() {
     stop("Ingen biler blev fundet.")
   }
   
-  # Gem søgningsnavnene samlet, hvis samme bil findes i begge søgninger.
+  # Saml søgningsnavne, hvis samme bil findes i flere søgninger
   soegning_pr_bil <- biler_bilbasen |>
     filter(!is.na(id), id != "") |>
     group_by(id) |>
@@ -162,12 +179,14 @@ koer_scrape <- function() {
       .groups = "drop"
     )
   
+  # Fjern dubletter og tilføj de samlede søgningsnavne
   biler_bilbasen <- biler_bilbasen |>
     filter(!is.na(id), id != "") |>
     distinct(id, .keep_all = TRUE) |>
     select(-soegning) |>
     left_join(soegning_pr_bil, by = "id")
   
+  # Klargør bilernes ID'er til databasen
   biler <- biler_bilbasen |>
     mutate(
       carid = as.character(id),
@@ -179,6 +198,7 @@ koer_scrape <- function() {
     stop("Ingen biler med gyldigt Bilbasen-ID.")
   }
   
+  # Opret forbindelse til MySQL på serveren
   con <- dbConnect(
     RMariaDB::MariaDB(),
     host = "127.0.0.1",
@@ -188,7 +208,9 @@ koer_scrape <- function() {
     dbname = "bilbasen_ola"
   )
   
+  # Kontrollér, at de nødvendige kolonner findes
   felter <- dbListFields(con, "bilobservation")
+  
   paakraevne_felter = c(
     "carid", "scrapedate", "pris", "kilometer",
     "sold", "soegning"
@@ -209,7 +231,10 @@ koer_scrape <- function() {
     " unikke biler skal gemmes."
   )
   
+  # Saml databaseændringerne i én transaktion
   dbWithTransaction(con, {
+    
+    # Find nye forhandlere, der ikke allerede findes i SQL
     forhandlere <- biler |>
       filter(!is.na(forhandlerid)) |>
       distinct(forhandlerid) |>
@@ -225,6 +250,7 @@ koer_scrape <- function() {
       )
     }
     
+    # Find nye biler ud fra carid
     biloplysninger <- biler |>
       select(
         carid, maerke, model, registrering,
@@ -242,10 +268,13 @@ koer_scrape <- function() {
       )
     }
     
+    # Klargør observationer med tidspunkt, pris og kilometer
     observationer <- biler |>
       transmute(
         carid,
         scrapedate = koersel_start,
+        
+        # Fjern alle tegn undtagen cifre og omdan til tal
         pris = as.numeric(
           gsub("[^0-9]", "", as.character(pris))
         ),
@@ -254,14 +283,16 @@ koer_scrape <- function() {
         ),
         sold = FALSE,
         soegning
-      ) 
+      )
     
+    # Tilføj nye observationer og bevar tidligere observationer
     dbWriteTable(
       con, "bilobservation", observationer,
       append = TRUE, row.names = FALSE
     )
   })
   
+  # Log resultatet efter gennemført transaktion
   skriv_log(
     "SUCCES: ", nrow(observationer),
     " bilobservationer gemt i bilbasen_ola."
@@ -273,6 +304,7 @@ koer_scrape <- function() {
   )
 }
 
+# Kør scriptet og log eventuelle fejl
 tryCatch(
   koer_scrape(),
   error = function(e) {
