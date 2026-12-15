@@ -189,9 +189,9 @@ koer_scrape <- function() {
   )
   
   felter <- dbListFields(con, "bilobservation")
-  paakraevne_felter <- c(
+  paakraevne_felter = c(
     "carid", "scrapedate", "pris", "kilometer",
-    "sold", "forrige_observationid", "soegning"
+    "sold", "soegning"
   )
   
   mangler <- setdiff(paakraevne_felter, felter)
@@ -242,12 +242,6 @@ koer_scrape <- function() {
       )
     }
     
-    forrige <- dbGetQuery(con, "
-      SELECT carid, MAX(observationid) AS forrige_observationid
-      FROM bilobservation
-      GROUP BY carid
-    ")
-    
     observationer <- biler |>
       transmute(
         carid,
@@ -260,8 +254,7 @@ koer_scrape <- function() {
         ),
         sold = FALSE,
         soegning
-      ) |>
-      left_join(forrige, by = "carid")
+      ) 
     
     dbWriteTable(
       con, "bilobservation", observationer,
