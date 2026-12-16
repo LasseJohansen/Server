@@ -284,7 +284,7 @@ koer_scrape <- function() {
         sold = FALSE,
         soegning
       )
-    
+  
     # Tilføj nye observationer og bevar tidligere observationer
     dbWriteTable(
       con, "bilobservation", observationer,
